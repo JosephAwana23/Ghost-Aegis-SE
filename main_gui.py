@@ -116,7 +116,7 @@ PROCESS_WHITELIST = {
     "outlook.exe", "word.exe", "excel.exe", "powerpnt.exe", "notepad.exe",
     "notepad++.exe", "putty.exe", "winscp.exe", "filezilla.exe", "vscode.exe",
     "sublime_text.exe", "intellij.exe", "pycharm.exe", "eclipse.exe",
-    "netbeans.exe", "androidstudio.exe", "virtualbox.exe", "vmware.exe", "docker.exe",
+    "netbeans.exe", "androidstudio.exe", "virtualbox.exe", "vmware.exe", "docker.exe", "microsoftgamingoverlay.exe", "steam.exe", "discord.exe", "spotify.exe", "microsoftedge.exe", "microsoftoverlay.exe", "teamspeak.exe", "zoom.exe", "skype.exe", "slack.exe",
     r"DRIVERS\WUDFRd.sys", r"DRIVERS\dxgkrnl.sys", r"DRIVERS\ndis.sys",
     r"DRIVERS\ntfs.sys", r"DRIVERS\volsnap.sys", r"DRIVERS\disk.sys",
     r"DRIVERS\fltmgr.sys", r"DRIVERS\storport.sys", r"DRIVERS\usbport.sys",
@@ -137,6 +137,7 @@ PROCESS_WHITELIST = {
     r"Lenovo\Vantage\LenovoVantageServiceMonitor.exe",
     r"Lenovo\Vantage\LenovoVantageServiceScheduler.exe",
     r"Lenovo\Vantage\ServiceLogger.exe",
+    r"Lenovo\Vantage\ServiceMonitor.exe",
 }
 
 
