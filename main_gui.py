@@ -96,8 +96,8 @@ ctk.set_default_color_theme("blue")
 # --- GEMINI 4 MODEL TIERS ---
 GEMINI_4_MODELS = [
     "gemini-4-hydrogen",
-    "gemini-4-argon",
     "gemini-4-carbon",
+    "gemini-4-neon",
 ]
 
 # --- CORE INFRASTRUCTURE WHITELISTS ---
@@ -1341,7 +1341,7 @@ def _query_gemini_rest(
     preferred_model: str = "gemini-4-hydrogen",
 ) -> tuple[str, str]:
     """
-    Queries Google Gemini 4 tiers (gemini-4-hydrogen, gemini-4-argon, gemini-4-carbon)
+    Queries Google Gemini 4 tiers (gemini-4-hydrogen, gemini-4-carbon, gemini-4-neon)
     via direct HTTPS REST to avoid compiled .pyd DLL blocks.
     Returns (response_text, model_used).
     """
@@ -1351,8 +1351,8 @@ def _query_gemini_rest(
         preferred_model,
         env_model,
         "gemini-4-hydrogen",
-        "gemini-4-argon",
         "gemini-4-carbon",
+        "gemini-4-neon",
     ):
         if m and m not in candidate_models:
             candidate_models.append(m)
@@ -2116,7 +2116,7 @@ class GhostAegisApp(ctk.CTk):
     def on_gemini_model_change(self, selected_model: str):
         self.selected_gemini_model = selected_model
         self.log_event(
-            f"🧠 [GEMINI 4 ENGINE] Primary model set to '{selected_model}' (Auto-cascade: hydrogen -> argon -> carbon).",
+            f"🧠 [GEMINI 4 ENGINE] Primary model set to '{selected_model}' (Auto-cascade: hydrogen -> carbon -> neon).",
             "system",
         )
 
@@ -3758,7 +3758,7 @@ class GhostAegisApp(ctk.CTk):
             "trusted" if self.soar_dispatcher.webhook_url else "review",
         )
         self.log_event(
-            f"Gemini 4 Models (gemini-4-hydrogen / gemini-4-argon / gemini-4-carbon): "
+            f"Gemini 4 Models (gemini-4-hydrogen / gemini-4-carbon / gemini-4-neon): "
             f"{'CONFIGURED (Active: ' + self.selected_gemini_model + ')' if os.getenv('GEMINI_API_KEY') else 'MISSING GEMINI_API_KEY'}",
             "trusted" if os.getenv("GEMINI_API_KEY") else "review",
         )
@@ -4330,7 +4330,7 @@ class GhostAegisApp(ctk.CTk):
                 f"### SANITIZED TELEMETRY:\n{context}"
             )
 
-            # 2. Gemini 4 Engine Query (Cascades: gemini-4-hydrogen -> gemini-4-argon -> gemini-4-carbon)
+            # 2. Gemini 4 Engine Query (Cascades: gemini-4-hydrogen -> gemini-4-carbon -> gemini-4-neon)
             gemini_score = 0
             gemini_model_used = preferred_gemini
             try:
